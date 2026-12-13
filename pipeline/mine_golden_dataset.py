@@ -18,14 +18,18 @@ Date arithmetic intentionally replicates the COBOL:
 
 import json
 import pathlib
+import yaml
 
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
 
-PROVENANCE_FILE = pathlib.Path("pipeline/output/provenance.json")
-LOG_FILE        = pathlib.Path("history/production_log_2019_2024.jsonl")
-OUTPUT_FILE     = pathlib.Path("pipeline/output/firing_frequency.json")
+_CFG_PATH = pathlib.Path(__file__).with_name("pipeline_config.yaml")
+_CFG = yaml.safe_load(_CFG_PATH.read_text())
+
+PROVENANCE_FILE = pathlib.Path(_CFG["provenance_file"])
+LOG_FILE        = pathlib.Path(_CFG["log_file"])
+OUTPUT_FILE     = pathlib.Path(_CFG["freq_file"])
 
 
 # ---------------------------------------------------------------------------

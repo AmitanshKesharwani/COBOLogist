@@ -1,4 +1,4 @@
-      *ABLATION VARIANT: R1 (STANDARD-ELIGIBILITY-RULE) — action lines replaced by CONTINUE
+      *ABLATION VARIANT: R1 (STANDARD-ELIGIBILITY-RULE) â€” action lines replaced by CONTINUE
       * PROGRAM:     CLAIMS-ELIGIBILITY
       * DESCRIPTION: Determines whether an insurance claim is payable
       *              and computes the payout amount.
@@ -16,7 +16,7 @@
        INPUT-OUTPUT SECTION.
        FILE-CONTROL.
            SELECT INPUT-FILE
-               ASSIGN TO "pipeline/output/ablation_R1.dat"
+               ASSIGN TO "history/production_log_2019_2024.dat"
                ORGANIZATION IS LINE SEQUENTIAL.
            SELECT OUTPUT-FILE
                ASSIGN TO "pipeline/output/ablation_R1.dat"

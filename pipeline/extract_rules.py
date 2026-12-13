@@ -24,13 +24,17 @@ SCOPE BOUNDARY — KNOWN LIMITATIONS:
 import json
 import pathlib
 import re
+import yaml
 
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
 
-SOURCE_FILE = pathlib.Path("legacy/claims_eligibility.cbl")
-OUTPUT_FILE = pathlib.Path("pipeline/output/rules.json")
+_CFG_PATH = pathlib.Path(__file__).with_name("pipeline_config.yaml")
+_CFG = yaml.safe_load(_CFG_PATH.read_text())
+
+SOURCE_FILE = pathlib.Path(_CFG["source_file"])
+OUTPUT_FILE = pathlib.Path(_CFG["rules_file"])
 
 # Pattern that identifies a paragraph label line in Area A.
 # Matches 6-8 leading spaces, an all-caps identifier with hyphens, then "."

@@ -26,25 +26,24 @@ lines, comment lines, and blank lines are left untouched.
 import json
 import pathlib
 import re
+import yaml
 
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
 
-RULES_FILE  = pathlib.Path("pipeline/output/rules.json")
-SOURCE_FILE = pathlib.Path("legacy/claims_eligibility.cbl")
-ABLATION_DIR = pathlib.Path("legacy/ablation")
+_CFG_PATH = pathlib.Path(__file__).with_name("pipeline_config.yaml")
+_CFG = yaml.safe_load(_CFG_PATH.read_text())
+
+RULES_FILE = pathlib.Path(_CFG["rules_file"])
+SOURCE_FILE = pathlib.Path(_CFG["source_file"])
+ABLATION_DIR = pathlib.Path(_CFG["ablation_dir"])
 
 # Template for the output file assignment inside each ablation variant.
 # The variant writes to a rule-specific .dat file so all 4 can coexist.
-OUTPUT_DAT_TEMPLATE = "pipeline/output/ablation_{rule_id}.dat"
-# Path for the original input file used by all variants
-ORIGINAL_INPUT_ASSIGN = '"pipeline/output/cobol_batch_results.dat"'
-# Path for the original output assignment that will be replaced per variant
-ORIGINAL_OUTPUT_ASSIGN = '"pipeline/output/cobol_batch_results.dat"'
-
-# Original output file assignment line — this is what we replace per variant.
-ORIGINAL_OUTPUT_ASSIGN = '"pipeline/output/cobol_batch_results.dat"'
+OUTPUT_DAT_TEMPLATE = _CFG["ablation_dat_template"]
+# Original output file assignment that will be replaced per variant
+ORIGINAL_OUTPUT_ASSIGN = _CFG["cobol_results"]
 
 # Action verbs whose lines get replaced by CONTINUE inside the suppressed paragraph.
 ACTION_VERBS = {
@@ -142,20 +141,13 @@ def generate_ablation_variants(
         line_end   = rule["source_line_end"]
 
         # 1. Replace action lines in the target paragraph with CONTINUE
-        ablated = _suppress_actions_in_body(source_lines, line_start, line_end)
+        suppressed_lines = _suppress_actions_in_body(source_lines, line_start, line_end)
 
-        # 2. Point the OUTPUT-FILE to a rule-specific .dat path (replace literal assignment and any SELECT … ASSIGN TO clause)
+        # 2. Point OUTPUT-FILE (only) to a rule-specific .dat path, leaving INPUT-FILE intact
         ablated_out_path = OUTPUT_DAT_TEMPLATE.format(rule_id=rule_id)
-        ablated = []
-        for line in _suppress_actions_in_body(source_lines, line_start, line_end):
-            # Replace the literal string assignment
-            new_line = line.replace(ORIGINAL_OUTPUT_ASSIGN, f'"{ablated_out_path}"')
-            # Replace a SELECT … ASSIGN TO clause that may not use quotes
-            if re.search(r"ASSIGN\s+TO", new_line, re.IGNORECASE):
-                new_line = re.sub(r"ASSIGN\s+TO\s+\"?[^\"]+\.dat\"?",
-                                   f"ASSIGN TO \"{ablated_out_path}\"",
-                                   new_line,
-                                   flags=re.IGNORECASE)
+        ablated: list[str] = []
+        for line in suppressed_lines:
+            new_line = line.replace(f'"{ORIGINAL_OUTPUT_ASSIGN}"', f'"{ablated_out_path}"')
             ablated.append(new_line)
 
 

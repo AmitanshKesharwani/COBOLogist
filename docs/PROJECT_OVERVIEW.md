@@ -123,12 +123,10 @@ This tool is complementary to all of the above, not a competitor — it is a pre
 
 ## Impact / Results
 
-*(To be filled in after the pipeline runs on the fixture.)*
-
-- **[X]** rules extracted from the fixture program
-- **[Y]%** of rules tagged Undocumented or Unknown
-- **[Z]** real divergence(s) caught between legacy and modernized versions
-- **[N]** of those divergences had zero documentation and non-zero firing history
+- **4** rules extracted from the fixture program (`R1`–`R4`)
+- **25%** of rules tagged `Unknown` (1 of 4: `ORPHAN-RULE`)
+- **1** real divergence caught between legacy COBOL and modernized Python
+- **1** of those divergences had zero documentation and non-zero firing history (`ORPHAN-RULE`: 18 firings across 2019–2024, diverging in all 18)
 
 ---
 
@@ -155,18 +153,18 @@ legacy-provenance-engine/
 
 ## Team Workplan / Status Checklist
 
-- [ ] Fixture COBOL program written (`legacy/claims_eligibility.cbl`)
-- [ ] Historical transaction log fabricated (`history/transactions.json`)
-- [ ] Change-request documents fabricated (`docs/change_requests/`)
-- [ ] Modernized / translated version written with injected silent bug (`modern/`)
-- [ ] Stage 1 — Rule Extraction script built (`pipeline/stage1_extract.py`)
-- [ ] Stage 2 — Provenance Recovery script built (`pipeline/stage2_provenance.py`)
-- [ ] Stage 3 — Golden Dataset Mining script built (`pipeline/stage3_mining.py`)
-- [ ] Stage 4 — Divergence Verification script built (`pipeline/stage4_divergence.py`)
-- [ ] Bob custom mode + skill configured (`.bob/custom_modes.yaml`, `.bob/skills/`)
-- [ ] Subagent spawn evidence captured in `bob_sessions/`
-- [ ] Full pipeline run end-to-end; report generated in `output/`
-- [ ] Impact / Results placeholders filled in with real numbers
+- [x] Fixture COBOL program written (`legacy/claims_eligibility.cbl`)
+- [x] Historical transaction log fabricated (`history/production_log_2019_2024.jsonl` and `.dat`)
+- [x] Change-request documents fabricated (`docs/change_requests/`)
+- [x] Modernized / translated version written with injected silent bug (`modern/claims_eligibility.py`)
+- [x] Stage 1 — Rule Extraction script built (`pipeline/extract_rules.py`)
+- [x] Stage 2 — Provenance Recovery script built (`pipeline/recover_provenance.py`)
+- [x] Stage 3 — Golden Dataset Mining script built (`pipeline/mine_golden_dataset.py`)
+- [x] Stage 4 — Divergence Verification script built (`pipeline/verify_divergence.py`)
+- [x] Bob custom mode + skill configured (`.bob/custom_modes.yaml`, `.bob/skills/`)
+- [x] Subagent spawn evidence captured in `bob_sessions/`
+- [x] Full pipeline run end-to-end; report generated in `output/risk_report.html` and `pipeline/output/final_report.json`
+- [x] Impact / Results placeholders filled in with real numbers
 - [ ] Pitch deck built
 - [ ] Dry runs completed; demo flow rehearsed
 

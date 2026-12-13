@@ -1,5 +1,11 @@
+source_file: "legacy/claims_eligibility.cbl"
+rules_file: "pipeline/output/rules.json"
+provenance_file: "pipeline/output/provenance.json"
 freq_file: "pipeline/output/firing_frequency.json"
 cobol_results: "pipeline/output/cobol_batch_results.dat"
 log_file: "history/production_log_2019_2024.jsonl"
+dat_file: "history/production_log_2019_2024.dat"
+ablation_dir: "legacy/ablation"
+ablation_dat_template: "pipeline/output/ablation_{rule_id}.dat"
 output_file: "pipeline/output/final_report.json"
 epsilon: 0.01

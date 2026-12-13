@@ -34,13 +34,17 @@ Provenance status vocabulary:
 
 import json
 import pathlib
+import yaml
 
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
 
-RULES_FILE      = pathlib.Path("pipeline/output/rules.json")
-OUTPUT_FILE     = pathlib.Path("pipeline/output/provenance.json")
+_CFG_PATH = pathlib.Path(__file__).with_name("pipeline_config.yaml")
+_CFG = yaml.safe_load(_CFG_PATH.read_text())
+
+RULES_FILE      = pathlib.Path(_CFG["rules_file"])
+OUTPUT_FILE     = pathlib.Path(_CFG["provenance_file"])
 
 # ---------------------------------------------------------------------------
 # Provenance judgments (reasoned by IBM Bob, reviewed and confirmed by human)

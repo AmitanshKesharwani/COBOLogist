@@ -25,11 +25,8 @@ Process:
      skipped). Whichever rule's suppression makes ablated-legacy match modern is the
      responsible rule. This is never run against non-diverging records.
 
-     NOTE: Ablation now uses compiled COBOL variant programs (one per rule) stored in pipeline/output/ablation_<RULE_ID>.dat.
-     This produces correct relative attribution because the comparison is
-     modern-output vs. ablated-Python — the absolute payout values are consistent
-     within that comparison. Ablation will be replaced with compiled COBOL ablation
-     variants (one per rule, action lines replaced by CONTINUE) in a future step.
+     NOTE: Ablation uses compiled COBOL variant programs (one per rule) stored
+     in pipeline/output/ablation_<RULE_ID>.dat (configured via ablation_dat_template).
 
   4. Combine per-rule divergence counts with Stage 3 firing stats and Stage 2
      provenance data. Add LLM-authored risk narratives (hardcoded, reviewed once).
@@ -74,6 +71,7 @@ FREQ_FILE = pathlib.Path(_cfg["freq_file"])
 COBOL_RESULTS = pathlib.Path(_cfg["cobol_results"])
 LOG_FILE = pathlib.Path(_cfg["log_file"])
 OUTPUT_FILE = pathlib.Path(_cfg["output_file"])
+ABLATION_DAT_TEMPLATE = _cfg["ablation_dat_template"]
 EPSILON = _cfg["epsilon"]  # payout equality threshold
 
 # ---------------------------------------------------------------------------
@@ -193,7 +191,7 @@ def run(
     rule_ids   = [r["rule_id"] for r in freq_data]
     # Load ablation results for each rule (COBOL variants)
     ablation_results: dict[str, dict[int, tuple[str, float]]] = {
-        rid: _load_cobol_results(pathlib.Path(f"pipeline/output/ablation_{rid}.dat"))
+        rid: _load_cobol_results(pathlib.Path(ABLATION_DAT_TEMPLATE.format(rule_id=rid)))
         for rid in rule_ids
     }
 

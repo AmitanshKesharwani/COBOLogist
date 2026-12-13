@@ -20,9 +20,13 @@ Truncation replication:
 import json
 import math
 import pathlib
+import yaml
 
-LOG_FILE  = pathlib.Path("history/production_log_2019_2024.jsonl")
-DAT_OUT   = pathlib.Path("pipeline/output/cobol_batch_results.dat")
+_CFG_PATH = pathlib.Path(__file__).with_name("pipeline_config.yaml")
+_CFG = yaml.safe_load(_CFG_PATH.read_text())
+
+LOG_FILE  = pathlib.Path(_CFG["log_file"])
+DAT_OUT   = pathlib.Path(_CFG["cobol_results"])
 
 
 def _cobol_truncate_v99(value: float) -> float:

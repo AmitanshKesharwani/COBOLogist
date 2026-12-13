@@ -20,9 +20,13 @@ errors (e.g. 6391.44 * 100 = 639143.9999... in raw float -> round -> 639144).
 
 import json
 import pathlib
+import yaml
 
-JSONL_IN  = pathlib.Path("history/production_log_2019_2024.jsonl")
-DAT_OUT   = pathlib.Path("history/production_log_2019_2024.dat")
+_CFG_PATH = pathlib.Path(__file__).with_name("pipeline_config.yaml")
+_CFG = yaml.safe_load(_CFG_PATH.read_text())
+
+JSONL_IN  = pathlib.Path(_CFG["log_file"])
+DAT_OUT   = pathlib.Path(_CFG["dat_file"])
 
 
 def convert(jsonl_path: pathlib.Path, dat_path: pathlib.Path) -> int:
