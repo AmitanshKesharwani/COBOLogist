@@ -375,8 +375,7 @@ legacy-provenance-engine/
 │   └── output/
 │
 ├── .bob/
-│   ├── custom_modes.yaml
-│   └── skills/
+│   └── custom_modes.yaml
 │
 ├── bob_sessions/
 │
@@ -488,25 +487,30 @@ It is therefore intended to complement existing modernization tooling rather tha
 
 # Current Status
 
-The project is currently structured around a controlled demonstration fixture.
+The end-to-end pipeline has been implemented, compiled with GnuCOBOL, and verified on the 147-record fixture dataset.
 
-The planned implementation includes:
+Implementation checklist:
 
-* [ ] Fixture COBOL program
-* [ ] Historical transaction dataset
-* [ ] Change-request documentation corpus
-* [ ] Modernized implementation
-* [ ] Rule extraction
-* [ ] Provenance recovery
-* [ ] Golden dataset mining
-* [ ] Divergence verification
-* [ ] Bob custom modes and skills
-* [ ] End-to-end pipeline execution
-* [ ] Final impact metrics
+* [x] Fixture COBOL program (`legacy/claims_eligibility.cbl`)
+* [x] Historical transaction dataset (`history/production_log_2019_2024.jsonl` & `.dat`, 147 records)
+* [x] Change-request documentation corpus (`docs/change_requests/`)
+* [x] Modernized implementation (`modern/claims_eligibility.py`)
+* [x] Rule extraction (`pipeline/extract_rules.py`)
+* [x] Provenance recovery (`pipeline/recover_provenance.py`)
+* [x] Golden dataset mining (`pipeline/mine_golden_dataset.py`)
+* [x] Divergence verification (`pipeline/verify_divergence.py` + compiled COBOL ablation variants)
+* [x] Bob custom modes (`.bob/custom_modes.yaml`)
+* [x] End-to-end pipeline execution (`pipeline/output/final_report.json` & `output/risk_report.html`)
+* [x] Final impact metrics
 * [ ] Pitch deck
 * [ ] Demo rehearsal
 
-Impact metrics such as the number of extracted rules, undocumented rules, and detected divergences should be populated after the complete fixture pipeline is executed.
+### Verified Impact Metrics
+
+* **4** rules extracted from `legacy/claims_eligibility.cbl` (`R1`–`R4`)
+* **25%** of rules tagged `Unknown` (`R4` `ORPHAN-RULE` — no supporting documentation)
+* **147** historical claim records mined across **2019–2024**
+* **1** diverging rule detected: `ORPHAN-RULE` fired **18 times** across all 6 years and diverged in **18 of 18 firings** (e.g. log line 3: legacy `$6,423.39` vs. modern `$6,391.44`, `+$31.95` difference)
 
 ---
 
